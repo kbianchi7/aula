@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block header %}
+  <h1>{% block title %}Editar "{{ post.title }}"{% endblock %}</h1>
+{% endblock %}
+
+{% block content %}
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <form method="post" enctype="multipart/form-data">
+            <div class="mb-3">
+              <label for="title" class="form-label">Título</label>
+              <input name="title" id="title" class="form-control" value="{{ request.form['title'] or post.title }}" required>
+            </div>
+            <div class="mb-3">
+              <label for="body" class="form-label">Texto</label>
+              <textarea name="body" id="body" rows="5" class="form-control">{{ request.form['body'] or post.body }}</textarea>
+            </div>
+            <div class="mb-3">
+              <label for="imagem_post" class="form-label">Nova imagem (deixe vazio para manter a atual)</label>
+              <input type="file" name="imagem_post" id="imagem_post" class="form-control" accept="image/*">
+            </div>
+            <button type="submit" class="btn btn-primary">Salvar</button>
+          </form>
+        </div>
+        <div class="card-footer">
+          <form action="{{ url_for('blog.delete', id=post.id) }}" method="post">
+            <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Tem certeza?');">Excluir</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block header %}
+  <h1>{% block title %}Painel de cálculos{% endblock %}</h1>
+{% endblock %}
+
+{% block content %}
+  <!-- duas colunas lado a lado (empilham no celular) -->
+  <div class="row g-4">
+
+    <!-- Coluna 1: IRPF -->
+    <div class="col-lg-6">
+      <div class="card shadow-sm h-100">
+        <div class="card-header">Cálculo de IRPF</div>
+        <div class="card-body">
+          <form method="post">
+            <input type="hidden" name="tipo" value="irpf">
+            <div class="mb-3">
+              <label for="salario_irpf" class="form-label">Salário bruto (R$)</label>
+              <input type="number" step="0.01" min="0" name="salario" id="salario_irpf" class="form-control" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Calcular</button>
+          </form>
+
+          {% if irpf %}
+            <div class="alert alert-success mt-3 mb-0">
+              Salário: R$ {{ "%.2f"|format(irpf.salario) }}<br>
+              Alíquota da faixa: {{ irpf.aliquota }}%<br>
+              <strong>Desconto estimado: R$ {{ "%.2f"|format(irpf.desconto) }}</strong>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    <!-- Coluna 2: 13º salário -->
+    <div class="col-lg-6">
+      <div class="card shadow-sm h-100">
+        <div class="card-header">Rescisão trabalhista: 13º proporcional</div>
+        <div class="card-body">
+          <form method="post">
+            <input type="hidden" name="tipo" value="decimo">
+            <div class="mb-3">
+              <label for="salario_decimo" class="form-label">Salário base (R$)</label>
+              <input type="number" step="0.01" min="0" name="salario" id="salario_decimo" class="form-control" required>
+            </div>
+            <div class="mb-3">
+              <label for="meses" class="form-label">Meses trabalhados</label>
+              <input type="number" min="1" max="12" name="meses" id="meses" class="form-control" required>
+            </div>
+            <button type="submit" class="btn btn-success">Calcular</button>
+          </form>
+
+          {% if decimo %}
+            <div class="alert alert-success mt-3 mb-0">
+              Salário: R$ {{ "%.2f"|format(decimo.salario) }} · {{ decimo.meses }} meses<br>
+              <strong>13º proporcional: R$ {{ "%.2f"|format(decimo.valor) }}</strong>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+  </div>
+{% endblock %}
